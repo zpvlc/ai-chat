@@ -2165,6 +2165,54 @@ body {
   }
 }
 
+/* ---------- группы чатов по дате ---------- */
+
+.chat-group {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 12px 6px;
+  background: var(--bg-deep);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--muted);
+}
+
+/* ---------- синхронизация GitHub ---------- */
+
+.sync-remember {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sync-remember input {
+  margin: 0 8px 0 0;
+}
+
+.sync-actions {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  margin: 0 0 8px;
+}
+
+.sync-actions .small-btn {
+  margin-right: 8px;
+}
+
+.sync-actions .small-btn:disabled {
+  opacity: 0.5;
+}
+
 </style>
 </head>
 <body>
@@ -2189,6 +2237,18 @@ body {
       <button id="addProviderBtn" type="button" class="small-btn add-provider">+ Добавить провайдера</button>
       <div id="providerStatus" class="settings-current"></div>
       <div class="settings-hint">Ключи хранятся только на этом устройстве. Если ключ не срабатывает, приложение само переходит к следующему в списке.</div>
+
+      <div class="settings-label">Синхронизация (GitHub)</div>
+      <input id="syncRepo" class="prov-input" type="text" placeholder="owner/repo (приватный репозиторий)" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <input id="syncToken" class="prov-input" type="password" placeholder="GitHub-токен (Contents: Read and write)" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <input id="syncPass" class="prov-input" type="password" placeholder="Пароль шифрования" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <label class="sync-remember"><input id="syncRemember" type="checkbox"> Запомнить пароль на этом устройстве</label>
+      <div class="sync-actions">
+        <button id="syncPullBtn" type="button" class="small-btn">Скачать с GitHub</button>
+        <button id="syncPushBtn" type="button" class="small-btn">Сохранить на GitHub</button>
+      </div>
+      <div id="syncStatus" class="settings-current"></div>
+      <div class="settings-hint">Чаты и ключи шифруются паролем на устройстве; в репозиторий уходит только зашифрованный файл. Токен и пароль хранятся на этом устройстве.</div>
 
       <div class="settings-label">Оформление</div>
       <div id="themeList" class="theme-list"></div>
@@ -2333,6 +2393,12 @@ body {
   var ttsBtn = null;
   var ttsUtterances = [];
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  var GH_REPO_KEY = 'aichat_gh_repo';
+  var GH_TOKEN_KEY = 'aichat_gh_token';
+  var GH_PASS_KEY = 'aichat_gh_pass';
+  var GH_NOTICE_KEY = 'aichat_sync_notice';
+  var GH_FILE_PATH = 'nequro-sync.json';
+  var syncSupported = !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
   var mdRenderer = null;
   var hasTouch = ('ontouchstart' in window);
 
@@ -3595,7 +3661,8 @@ body {
       id: 'c' + nowMs() + '_' + Math.floor(Math.random() * 1000000),
       title: title || 'Новый чат',
       messages: [],
-      model: ''
+      model: '',
+      created: nowMs()
     };
   }
 
@@ -3621,6 +3688,12 @@ body {
       var c = createChatObj('Новый чат');
       state.chats = [c];
       state.activeId = c.id;
+    }
+    var ci;
+    for (ci = 0; ci < state.chats.length; ci++) {
+      if (typeof state.chats[ci].created !== 'number') {
+        state.chats[ci].created = chatCreatedAt(state.chats[ci]);
+      }
     }
     /* Модель берём только из явного выбора пользователя. */
     try {
@@ -3665,12 +3738,74 @@ body {
     els.topTitle.textContent = (chat && chat.title) ? chat.title : 'nequro';
   }
 
+  var MONTHS_GEN = ['Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня', 'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
+  var WEEKDAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+
+  function chatCreatedAt(chat) {
+    if (chat && typeof chat.created === 'number' && chat.created > 0) {
+      return chat.created;
+    }
+    var m = /^c(\d+)_/.exec(chat && chat.id ? chat.id : '');
+    if (m) {
+      return parseInt(m[1], 10);
+    }
+    if (chat && chat.messages && chat.messages.length && chat.messages[0].ts) {
+      return chat.messages[0].ts;
+    }
+    return 0;
+  }
+
+  function startOfDayTs(ts) {
+    var d = new Date(ts);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+
+  function formatChatGroup(ts) {
+    var d = new Date(ts);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
+    var start = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    var dayMonth = d.getDate() + ' ' + MONTHS_GEN[d.getMonth()];
+    var label;
+    if (start === today) {
+      label = 'Сегодня, ' + dayMonth;
+    } else if (start === yesterday) {
+      label = 'Вчера, ' + dayMonth;
+    } else {
+      label = WEEKDAYS[d.getDay()] + ', ' + dayMonth;
+      if (d.getFullYear() !== now.getFullYear()) {
+        label += ' ' + d.getFullYear();
+      }
+    }
+    return label;
+  }
+
   function renderChatList() {
     var list = els.chatList;
     list.innerHTML = '';
+    var arr = [];
     var i;
     for (i = 0; i < state.chats.length; i++) {
+      arr.push(state.chats[i]);
+    }
+    arr.sort(function (a, b) {
+      return chatCreatedAt(b) - chatCreatedAt(a);
+    });
+    var currentKey = '';
+    for (i = 0; i < arr.length; i++) {
       (function (chat) {
+        var ts = chatCreatedAt(chat) || nowMs();
+        var d = new Date(ts);
+        var key = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+        if (key !== currentKey) {
+          currentKey = key;
+          var group = document.createElement('li');
+          group.className = 'chat-group';
+          group.textContent = formatChatGroup(ts);
+          list.appendChild(group);
+        }
+
         var li = document.createElement('li');
         li.className = 'chat-item' + (chat.id === state.activeId ? ' active' : '');
 
@@ -3685,7 +3820,7 @@ body {
         del.type = 'button';
         del.className = 'del-btn';
         del.setAttribute('aria-label', 'Удалить чат');
-        del.appendChild(document.createTextNode('×'));
+        del.appendChild(document.createTextNode('\u00d7'));
         del.onclick = function (ev) {
           if (ev && ev.stopPropagation) {
             ev.stopPropagation();
@@ -3696,7 +3831,7 @@ body {
         li.appendChild(title);
         li.appendChild(del);
         list.appendChild(li);
-      })(state.chats[i]);
+      })(arr[i]);
     }
   }
 
@@ -4755,6 +4890,7 @@ body {
     if (els.settingsPanel) { els.settingsPanel.className = 'open'; }
     if (els.settingsSearch) { els.settingsSearch.value = ''; }
     renderProviderList();
+    loadSyncForm();
     updateSettingsCurrent();
     renderModelList('');
   }
@@ -4762,6 +4898,247 @@ body {
   function closeSettings() {
     if (els.settingsOverlay) { els.settingsOverlay.className = ''; }
     if (els.settingsPanel) { els.settingsPanel.className = ''; }
+  }
+
+  /* ---------------- синхронизация через GitHub (E2E-шифрование) ---------------- */
+
+  function syncBytesToB64(bytes) {
+    var s = '';
+    var i;
+    for (i = 0; i < bytes.length; i++) { s += String.fromCharCode(bytes[i]); }
+    return btoa(s);
+  }
+
+  function syncB64ToBytes(b64) {
+    var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    var arr = new Uint8Array(bin.length);
+    var i;
+    for (i = 0; i < bin.length; i++) { arr[i] = bin.charCodeAt(i); }
+    return arr;
+  }
+
+  function syncUtf8ToBytes(str) {
+    return new TextEncoder().encode(String(str));
+  }
+
+  function syncBytesToUtf8(bytes) {
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function syncB64FromUtf8(str) {
+    return syncBytesToB64(syncUtf8ToBytes(str));
+  }
+
+  function syncUtf8FromB64(b64) {
+    return syncBytesToUtf8(syncB64ToBytes(b64));
+  }
+
+  function syncRandomBytes(n) {
+    var a = new Uint8Array(n);
+    window.crypto.getRandomValues(a);
+    return a;
+  }
+
+  function syncDeriveKey(pass, salt, iter) {
+    var subtle = window.crypto.subtle;
+    return subtle.importKey('raw', syncUtf8ToBytes(pass), { name: 'PBKDF2' }, false, ['deriveKey']).then(function (baseKey) {
+      return subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    });
+  }
+
+  function syncEncrypt(obj, pass) {
+    var subtle = window.crypto.subtle;
+    var salt = syncRandomBytes(16);
+    var iv = syncRandomBytes(12);
+    var iter = 150000;
+    var text = JSON.stringify(obj);
+    return syncDeriveKey(pass, salt, iter).then(function (key) {
+      return subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, syncUtf8ToBytes(text));
+    }).then(function (buf) {
+      return JSON.stringify({
+        v: 1,
+        alg: 'AES-GCM',
+        kdf: 'PBKDF2-SHA256',
+        iter: iter,
+        salt: syncBytesToB64(salt),
+        iv: syncBytesToB64(iv),
+        ct: syncBytesToB64(new Uint8Array(buf))
+      });
+    });
+  }
+
+  function syncDecrypt(envStr, pass) {
+    var env;
+    try { env = JSON.parse(envStr); } catch (e) { return Promise.reject(new Error('Повреждённый файл')); }
+    if (!env || env.alg !== 'AES-GCM' || !env.salt || !env.iv || !env.ct) {
+      return Promise.reject(new Error('Неизвестный формат'));
+    }
+    var subtle = window.crypto.subtle;
+    var salt = syncB64ToBytes(env.salt);
+    var iv = syncB64ToBytes(env.iv);
+    var ct = syncB64ToBytes(env.ct);
+    return syncDeriveKey(pass, salt, env.iter || 150000).then(function (key) {
+      return subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct);
+    }).then(function (buf) {
+      return JSON.parse(syncBytesToUtf8(new Uint8Array(buf)));
+    });
+  }
+
+  function syncGhUrl(repo) {
+    return 'https://api.github.com/repos/' + repo + '/contents/' + GH_FILE_PATH;
+  }
+
+  function syncGhGet(repo, token, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', syncGhUrl(repo), true);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+    xhr.setRequestHeader('Accept', 'application/vnd.github+json');
+    xhr.onload = function () {
+      if (xhr.status === 404) { cb(null, null); return; }
+      if (xhr.status < 200 || xhr.status >= 300) { cb(new Error(parseApiError(xhr.responseText, xhr.status))); return; }
+      var obj;
+      try { obj = JSON.parse(xhr.responseText); } catch (e) { cb(new Error('Некорректный ответ GitHub')); return; }
+      var text = '';
+      try { text = syncUtf8FromB64(obj.content || ''); } catch (e2) { cb(new Error('Не удалось прочитать файл')); return; }
+      cb(null, { text: text, sha: obj.sha || '' });
+    };
+    xhr.onerror = function () { cb(new Error('Нет связи с GitHub (проверьте интернет)')); };
+    try { xhr.send(); } catch (e3) { cb(new Error('Не удалось отправить запрос')); }
+  }
+
+  function syncGhPut(repo, token, text, sha, cb) {
+    var body = { message: 'nequro sync ' + new Date().toISOString(), content: syncB64FromUtf8(text) };
+    if (sha) { body.sha = sha; }
+    var xhr = new XMLHttpRequest();
+    xhr.open('PUT', syncGhUrl(repo), true);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+    xhr.setRequestHeader('Content-Type', 'application/json; charset=utf-8');
+    xhr.setRequestHeader('Accept', 'application/vnd.github+json');
+    xhr.onload = function () {
+      if (xhr.status < 200 || xhr.status >= 300) { cb(new Error(parseApiError(xhr.responseText, xhr.status))); return; }
+      cb(null);
+    };
+    xhr.onerror = function () { cb(new Error('Нет связи с GitHub')); };
+    try { xhr.send(JSON.stringify(body)); } catch (e) { cb(new Error('Не удалось отправить запрос')); }
+  }
+
+  function setSyncStatus(msg, isErr) {
+    if (!els.syncStatus) { return; }
+    els.syncStatus.textContent = msg || '';
+    els.syncStatus.className = 'settings-current' + (isErr ? ' error' : '');
+  }
+
+  function loadSyncForm() {
+    if (!els.syncRepo) { return; }
+    try {
+      els.syncRepo.value = localStorage.getItem(GH_REPO_KEY) || '';
+      els.syncToken.value = localStorage.getItem(GH_TOKEN_KEY) || '';
+      var p = localStorage.getItem(GH_PASS_KEY) || '';
+      els.syncPass.value = p;
+      if (els.syncRemember) { els.syncRemember.checked = !!p; }
+    } catch (e) { /* ignore */ }
+    if (!syncSupported) {
+      setSyncStatus('Синхронизация недоступна: откройте сайт по HTTPS.', true);
+      if (els.syncPullBtn) { els.syncPullBtn.disabled = true; }
+      if (els.syncPushBtn) { els.syncPushBtn.disabled = true; }
+    }
+  }
+
+  function readSyncForm() {
+    var repo = els.syncRepo ? els.syncRepo.value.replace(/^\s+|\s+$/g, '') : '';
+    var token = els.syncToken ? els.syncToken.value.replace(/^\s+|\s+$/g, '') : '';
+    var pass = els.syncPass ? els.syncPass.value : '';
+    var remember = els.syncRemember ? !!els.syncRemember.checked : false;
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+      setSyncStatus('Репозиторий укажите как owner/repo', true);
+      return null;
+    }
+    if (!token) {
+      setSyncStatus('Укажите токен GitHub', true);
+      return null;
+    }
+    if (pass.length < 4) {
+      setSyncStatus('Пароль шифрования — минимум 4 символа', true);
+      return null;
+    }
+    try {
+      localStorage.setItem(GH_REPO_KEY, repo);
+      localStorage.setItem(GH_TOKEN_KEY, token);
+      if (remember) { localStorage.setItem(GH_PASS_KEY, pass); } else { localStorage.removeItem(GH_PASS_KEY); }
+    } catch (e) { /* ignore */ }
+    return { repo: repo, token: token, pass: pass };
+  }
+
+  function buildSyncPayload() {
+    return {
+      v: 1,
+      updated: nowMs(),
+      chats: state.chats,
+      activeId: state.activeId,
+      model: state.model,
+      providers: providers,
+      theme: theme,
+      accent: accent
+    };
+  }
+
+  function applySyncPayload(p) {
+    if (!p) { return; }
+    if (p.chats && p.chats.length) {
+      state.chats = p.chats;
+      if (p.activeId && findChat(p.activeId)) { state.activeId = p.activeId; }
+      else { state.activeId = p.chats[0].id; }
+    }
+    if (p.providers && p.providers.length) {
+      providers = p.providers;
+    }
+    try {
+      if (p.model) { localStorage.setItem(SELECTED_KEY, p.model); }
+      if (p.theme) { localStorage.setItem(THEME_KEY, p.theme); }
+      if (typeof p.accent === 'string') {
+        if (p.accent) { localStorage.setItem(ACCENT_KEY, p.accent); } else { localStorage.removeItem(ACCENT_KEY); }
+      }
+      localStorage.setItem(GH_NOTICE_KEY, 'Данные загружены с GitHub');
+    } catch (e) { /* ignore */ }
+    saveState();
+    saveProviders();
+    location.reload();
+  }
+
+  function syncPull() {
+    if (!syncSupported) { setSyncStatus('Нужен HTTPS', true); return; }
+    var cfg = readSyncForm();
+    if (!cfg) { return; }
+    setSyncStatus('Скачиваю с GitHub...', false);
+    syncGhGet(cfg.repo, cfg.token, function (err, file) {
+      if (err) { setSyncStatus('Ошибка: ' + err.message, true); return; }
+      if (!file || !file.text) { setSyncStatus('В репозитории ещё нет данных — сначала «Сохранить на GitHub».', true); return; }
+      syncDecrypt(file.text, cfg.pass).then(function (obj) {
+        applySyncPayload(obj);
+      }).catch(function (e) {
+        setSyncStatus('Не удалось расшифровать (неверный пароль?): ' + (e && e.message ? e.message : e), true);
+      });
+    });
+  }
+
+  function syncPush() {
+    if (!syncSupported) { setSyncStatus('Нужен HTTPS', true); return; }
+    var cfg = readSyncForm();
+    if (!cfg) { return; }
+    setSyncStatus('Шифрую и сохраняю...', false);
+    var payload = buildSyncPayload();
+    syncEncrypt(payload, cfg.pass).then(function (envText) {
+      syncGhGet(cfg.repo, cfg.token, function (err, file) {
+        if (err) { setSyncStatus('Ошибка: ' + err.message, true); return; }
+        var sha = file ? file.sha : '';
+        syncGhPut(cfg.repo, cfg.token, envText, sha, function (err2) {
+          if (err2) { setSyncStatus('Ошибка сохранения: ' + err2.message, true); return; }
+          setSyncStatus('Сохранено на GitHub ✓', false);
+        });
+      });
+    }).catch(function (e) {
+      setSyncStatus('Ошибка шифрования: ' + (e && e.message ? e.message : e), true);
+    });
   }
 
   /* ---------------- ввод ---------------- */
@@ -4844,6 +5221,13 @@ body {
     els.docPrint = document.getElementById('docPrint');
     els.docToolbarTitle = document.getElementById('docToolbarTitle');
     els.docStyles = document.getElementById('docStyles');
+    els.syncRepo = document.getElementById('syncRepo');
+    els.syncToken = document.getElementById('syncToken');
+    els.syncPass = document.getElementById('syncPass');
+    els.syncRemember = document.getElementById('syncRemember');
+    els.syncPullBtn = document.getElementById('syncPullBtn');
+    els.syncPushBtn = document.getElementById('syncPushBtn');
+    els.syncStatus = document.getElementById('syncStatus');
   }
 
   function bindEvents() {
@@ -4966,6 +5350,8 @@ body {
         })(dbtns[di]);
       }
     }
+    if (els.syncPullBtn) { els.syncPullBtn.onclick = syncPull; }
+    if (els.syncPushBtn) { els.syncPushBtn.onclick = syncPush; }
     document.addEventListener('keydown', function (ev) {
       if (ev && (ev.key === 'Escape' || ev.keyCode === 27)) {
         closeLightbox();
@@ -4995,6 +5381,12 @@ body {
       openSettings();
       setProviderStatus('Добавьте провайдера и API-ключ.', true);
     }
+    var syncNotice = '';
+    try {
+      syncNotice = localStorage.getItem(GH_NOTICE_KEY) || '';
+      if (syncNotice) { localStorage.removeItem(GH_NOTICE_KEY); }
+    } catch (e) { syncNotice = ''; }
+    if (syncNotice) { showToast(syncNotice); }
   }
 
   if (document.readyState === 'loading') {
