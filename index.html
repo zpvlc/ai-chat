@@ -1835,6 +1835,336 @@ body {
   background: var(--surface-hover);
 }
 
+/* ---------- документ для сохранения в PDF ---------- */
+
+.doc-btn {
+  margin-left: 6px;
+}
+
+#docView {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 84;
+  display: none;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  background: #d9dde3;
+}
+
+#docView.show {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+#docToolbar {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+}
+
+#docToolbarTop {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+#docClose {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 24px;
+  line-height: 36px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#docClose:active {
+  background: var(--border);
+}
+
+#docToolbarTitle {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#docPrint {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#docPrint:active {
+  background: var(--accent-hover);
+}
+
+#docStyles {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  margin-top: 8px;
+}
+
+.doc-style-btn {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  margin: 0 6px 0 0;
+  padding: 8px 6px;
+  border: 1px solid var(--border-input);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.doc-style-btn:last-child {
+  margin-right: 0;
+}
+
+.doc-style-btn.active {
+  border-color: var(--accent);
+  background: var(--surface-active);
+  color: var(--text-strong);
+}
+
+#docHint {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+#docScroll {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 10px 34px;
+}
+
+.doc-paper {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 26px 20px;
+  background: #ffffff;
+  color: #1f2328;
+  border-radius: 6px;
+  -webkit-box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+}
+
+.doc-paper.doc-style-classic {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.doc-paper.doc-style-modern {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.doc-paper.doc-style-minimal {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}
+
+.doc-content {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.doc-paper.doc-style-classic .doc-content {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.doc-content h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.doc-content h2 {
+  margin: 18px 0 8px;
+  font-size: 19px;
+}
+
+.doc-content h3 {
+  margin: 14px 0 6px;
+  font-size: 16px;
+}
+
+.doc-content h4 {
+  margin: 12px 0 6px;
+  font-size: 15px;
+}
+
+.doc-content p {
+  margin: 0 0 10px;
+}
+
+.doc-content ul,
+.doc-content ol {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+
+.doc-content li {
+  margin: 2px 0;
+}
+
+.doc-content code {
+  background: #f2f4f7;
+  border: 1px solid #d9dfe7;
+  color: #1f2328;
+}
+
+.doc-content pre {
+  background: #f6f8fa;
+  border: 1px solid #d9dfe7;
+}
+
+.doc-content pre code {
+  background: transparent;
+  border: 0;
+  color: #1f2328;
+}
+
+.doc-content blockquote {
+  margin: 8px 0;
+  padding: 2px 12px;
+  border-left: 3px solid #d0d7de;
+  color: #57606a;
+}
+
+.doc-content a {
+  color: #0969da;
+}
+
+.doc-content th,
+.doc-content td {
+  border: 1px solid #d0d7de;
+}
+
+.doc-content table {
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+
+.doc-content img {
+  max-width: 100%;
+}
+
+@media (max-width: 380px) {
+  .doc-paper {
+    padding: 18px 14px;
+  }
+  .doc-content {
+    font-size: 14px;
+  }
+  .doc-paper.doc-style-classic .doc-content {
+    font-size: 15px;
+  }
+  .doc-content h1 {
+    font-size: 21px;
+  }
+  .doc-content h2 {
+    font-size: 17px;
+  }
+}
+
+@media print {
+  #app,
+  #wallpaper,
+  #modelPicker,
+  #lightbox,
+  #toast,
+  #sidebar,
+  #overlay,
+  #settingsOverlay,
+  #settingsPanel {
+    display: none !important;
+  }
+  #docView {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+  }
+  #docToolbar,
+  #docHint {
+    display: none !important;
+  }
+  #docScroll {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .doc-paper {
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  #docContent,
+  .doc-content,
+  .doc-content * {
+    color: #000000 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1912,6 +2242,27 @@ body {
 
 </div>
 
+<div id="docView">
+  <div id="docToolbar">
+    <div id="docToolbarTop">
+      <button id="docClose" type="button" aria-label="Закрыть">&#215;</button>
+      <span id="docToolbarTitle">Документ</span>
+      <button id="docPrint" type="button">Сохранить в PDF</button>
+    </div>
+    <div id="docStyles">
+      <button type="button" class="doc-style-btn" data-style="classic">Классика</button>
+      <button type="button" class="doc-style-btn" data-style="modern">Современный</button>
+      <button type="button" class="doc-style-btn" data-style="minimal">Минимал</button>
+    </div>
+  </div>
+  <div id="docHint">На iPhone: «Поделиться» &#8594; «Печать» &#8594; «Сохранить в PDF»</div>
+  <div id="docScroll">
+    <div id="docPaper" class="doc-paper doc-style-classic">
+      <div id="docContent" class="content doc-content"></div>
+    </div>
+  </div>
+</div>
+
 <div id="modelPicker"><div id="modelPickerPanel"><div id="modelPickerHead"><span>Выбор модели</span><button id="modelPickerClose" type="button" aria-label="Закрыть">&#215;</button></div><div id="modelPickerList"></div></div></div>
 
 <div id="lightbox"><img id="lightboxImg" alt="Фото"></div>
@@ -1981,6 +2332,7 @@ body {
   var ttsSupported = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
   var ttsBtn = null;
   var ttsUtterances = [];
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
   var mdRenderer = null;
   var hasTouch = ('ontouchstart' in window);
 
@@ -2744,6 +3096,45 @@ body {
     }
   }
 
+  /* ---------------- документ для PDF ---------------- */
+
+  function setDocStyle(style) {
+    if (!els.docPaper) { return; }
+    els.docPaper.className = 'doc-paper doc-style-' + style;
+    try { localStorage.setItem('aichat_doc_style', style); } catch (e) { /* ignore */ }
+    var btns = document.querySelectorAll('.doc-style-btn');
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].className = 'doc-style-btn' + (btns[i].getAttribute('data-style') === style ? ' active' : '');
+    }
+  }
+
+  function openDocument(text, title) {
+    if (!els.docView || !els.docContent) { return; }
+    els.docContent.innerHTML = renderMarkdown(text || '');
+    var style = 'classic';
+    try { style = localStorage.getItem('aichat_doc_style') || 'classic'; } catch (e) { /* ignore */ }
+    setDocStyle(style);
+    if (els.docToolbarTitle) {
+      els.docToolbarTitle.textContent = title || 'Документ';
+    }
+    els.docView.className = 'show';
+    if (els.docScroll) {
+      els.docScroll.scrollTop = 0;
+    }
+  }
+
+  function closeDocument() {
+    if (els.docView) { els.docView.className = ''; }
+  }
+
+  function printDocument() {
+    showToast('Поделиться → Печать → Сохранить в PDF');
+    if (!isIOS) {
+      try { window.print(); } catch (e) { /* ignore */ }
+    }
+  }
+
   /* ---------------- озвучка ответов (Web Speech API) ---------------- */
 
   function toSpeechText(src) {
@@ -3360,6 +3751,18 @@ body {
       }
     };
     tools.appendChild(copyBtn);
+    if (msg.role === 'assistant') {
+      var docBtn = document.createElement('button');
+      docBtn.type = 'button';
+      docBtn.className = 'copy-btn doc-btn';
+      docBtn.appendChild(document.createTextNode('Документ'));
+      docBtn.onclick = function () {
+        var chat = getActiveChat();
+        var m = chat ? chat.messages[index] : null;
+        openDocument(m ? m.content : '', chat ? chat.title : '');
+      };
+      tools.appendChild(docBtn);
+    }
     if (msg.role === 'assistant' && ttsSupported) {
       var speakBtn = document.createElement('button');
       speakBtn.type = 'button';
@@ -4433,6 +4836,14 @@ body {
     els.modelPicker = document.getElementById('modelPicker');
     els.modelPickerClose = document.getElementById('modelPickerClose');
     els.modelPickerList = document.getElementById('modelPickerList');
+    els.docView = document.getElementById('docView');
+    els.docScroll = document.getElementById('docScroll');
+    els.docPaper = document.getElementById('docPaper');
+    els.docContent = document.getElementById('docContent');
+    els.docClose = document.getElementById('docClose');
+    els.docPrint = document.getElementById('docPrint');
+    els.docToolbarTitle = document.getElementById('docToolbarTitle');
+    els.docStyles = document.getElementById('docStyles');
   }
 
   function bindEvents() {
@@ -4544,10 +4955,22 @@ body {
     if (els.modelPickerClose) {
       els.modelPickerClose.onclick = closeModelPicker;
     }
+    if (els.docClose) { els.docClose.onclick = closeDocument; }
+    if (els.docPrint) { els.docPrint.onclick = printDocument; }
+    if (els.docStyles) {
+      var dbtns = els.docStyles.querySelectorAll('.doc-style-btn');
+      var di;
+      for (di = 0; di < dbtns.length; di++) {
+        (function (b) {
+          b.onclick = function () { setDocStyle(b.getAttribute('data-style')); };
+        })(dbtns[di]);
+      }
+    }
     document.addEventListener('keydown', function (ev) {
       if (ev && (ev.key === 'Escape' || ev.keyCode === 27)) {
         closeLightbox();
         closeModelPicker();
+        closeDocument();
       }
     }, false);
   }
