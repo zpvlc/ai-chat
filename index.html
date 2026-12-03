@@ -22,6 +22,10 @@
   box-sizing: border-box;
 }
 
+input, button, textarea, select {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 /* ---------- переменные и темы ---------- */
 
 :root,
@@ -262,9 +266,11 @@ body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 15px;
   line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
   overflow: hidden;
   overscroll-behavior: none;
@@ -1143,35 +1149,53 @@ body {
   -webkit-box-flex: 0;
   -webkit-flex: 0 0 auto;
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  font-size: 17px;
-  line-height: 40px;
-  text-align: center;
+  background: transparent;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
 }
 
 #sendBtn {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-#sendBtn:active {
-  background: var(--accent-hover);
+  color: var(--accent);
 }
 
 #stopBtn {
-  background: var(--danger-bg-strong);
   color: var(--danger);
 }
 
+#sendBtn svg {
+  display: block;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+}
+
+#stopBtn svg {
+  display: block;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+}
+
+#sendBtn:active,
 #stopBtn:active {
-  background: var(--danger-bg-strong-hover);
+  opacity: 0.65;
 }
 
 #camBtn,
@@ -1206,8 +1230,8 @@ body {
 #camBtn svg,
 #galleryBtn svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 #camBtn:active,
@@ -1255,6 +1279,562 @@ body {
   -webkit-transform: translateX(-50%) translateY(0);
   transform: translateX(-50%) translateY(0);
 }
+
+/* ---------- провайдеры ---------- */
+
+.provider-list {
+  margin: 0 0 8px;
+}
+
+.provider-card {
+  border: 1px solid var(--border-input);
+  border-radius: 12px;
+  background: var(--bg-deep);
+  padding: 10px;
+  margin: 0 0 10px;
+}
+
+.provider-head {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 0 0 8px;
+}
+
+.prov-input {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-input);
+  border-radius: 9px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.prov-input:focus {
+  border-color: var(--accent);
+}
+
+.prov-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.provider-head .prov-name {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  margin: 0 8px 0 0;
+}
+
+.prov-del {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 20px;
+  line-height: 32px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.prov-keys {
+  min-height: 64px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.provider-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin: -2px 0 8px;
+}
+
+.provider-actions {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.add-provider {
+  display: inline-block;
+  margin: 0 0 8px;
+}
+
+/* ---------- модель: иконка + провайдер ---------- */
+
+.model-item {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.model-item .mi-icon {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.model-item .mi-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.model-item .mi-text {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- копирование своих сообщений ---------- */
+
+.msg.user .copy-btn {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.msg.user .copy-btn:active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.msg-image {
+  cursor: -webkit-zoom-in;
+  cursor: zoom-in;
+}
+
+/* ---------- просмотр фото ---------- */
+
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  display: none;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  padding: 16px;
+}
+
+#lightbox.show {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+}
+
+.content img,
+.msg-image {
+  cursor: -webkit-zoom-in;
+  cursor: zoom-in;
+}
+
+.msg-tools .speak-btn {
+  margin-left: 6px;
+}
+
+/* ---------- пустой чат: иконка, приветствие, выбор модели ---------- */
+
+#messages.empty {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.empty-state {
+  width: 100%;
+  max-width: 340px;
+  padding: 0 20px;
+  text-align: left;
+}
+
+.empty-head {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 0 0 18px;
+}
+
+.empty-icon {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin-right: 14px;
+  border-radius: 16px;
+}
+
+.empty-text {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.empty-greeting {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.empty-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.empty-model-btn {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 12px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.empty-model-btn:active {
+  background: var(--surface);
+}
+
+.em-icon {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+}
+
+.em-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.em-label {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.em-caret {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.empty-model-list {
+  display: none;
+  margin-top: 6px;
+  border: 1px solid var(--border-input);
+  border-radius: 12px;
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.empty-model-list.open {
+  display: block;
+}
+
+.empty-model-item {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.empty-model-item:first-child {
+  border-top: 0;
+}
+
+.empty-model-item.active {
+  color: var(--text-strong);
+}
+
+.empty-model-item:active {
+  background: var(--surface-hover);
+}
+
+@media (max-width: 380px) {
+  .empty-state {
+    max-width: 300px;
+    padding: 0 16px;
+  }
+  .empty-icon {
+    width: 52px;
+    height: 52px;
+    margin-right: 12px;
+    border-radius: 14px;
+  }
+  .empty-greeting {
+    font-size: 18px;
+  }
+  .empty-sub {
+    font-size: 13px;
+  }
+}
+
+/* ---------- заголовок чата жирнее ---------- */
+
+#topTitle {
+  font-weight: 700;
+}
+
+/* ---------- настройки в меню чатов ---------- */
+
+#sidebarFoot {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  padding: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.sidebar-settings {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sidebar-settings svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.sidebar-settings:active {
+  background: var(--surface-hover);
+}
+
+/* ---------- нижний лист выбора модели ---------- */
+
+#modelPicker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 82;
+  display: none;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#modelPicker.show {
+  display: block;
+}
+
+#modelPickerPanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 70%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  background: var(--bg-input);
+  border-top: 1px solid var(--border);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding-bottom: -webkit-calc(8px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+#modelPickerHead {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  font-size: 17px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#modelPickerClose {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 34px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#modelPickerClose:active {
+  background: var(--border);
+}
+
+#modelPickerList {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px;
+}
+
+.model-pick-item {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.model-pick-item.active {
+  background: var(--surface-active);
+  color: var(--text-strong);
+}
+
+.model-pick-item:active {
+  background: var(--surface-hover);
+}
+
 </style>
 </head>
 <body>
@@ -1264,7 +1844,6 @@ body {
   <header id="topbar">
     <button id="menuBtn" class="icon-btn" type="button" aria-label="Меню">&#9776;</button>
     <div id="topTitle">nequro</div>
-    <button id="settingsBtn" class="icon-btn" type="button" aria-label="Настройки"><svg viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path fill="currentColor" d="M259.1 73.5C262.1 58.7 275.2 48 290.4 48L350.2 48C365.4 48 378.5 58.7 381.5 73.5L396 143.5C410.1 149.5 423.3 157.2 435.3 166.3L503.1 143.8C517.5 139 533.3 145 540.9 158.2L570.8 210C578.4 223.2 575.7 239.8 564.3 249.9L511 297.3C511.9 304.7 512.3 312.3 512.3 320C512.3 327.7 511.8 335.3 511 342.7L564.4 390.2C575.8 400.3 578.4 417 570.9 430.1L541 481.9C533.4 495 517.6 501.1 503.2 496.3L435.4 473.8C423.3 482.9 410.1 490.5 396.1 496.6L381.7 566.5C378.6 581.4 365.5 592 350.4 592L290.6 592C275.4 592 262.3 581.3 259.3 566.5L244.9 496.6C230.8 490.6 217.7 482.9 205.6 473.8L137.5 496.3C123.1 501.1 107.3 495.1 99.7 481.9L69.8 430.1C62.2 416.9 64.9 400.3 76.3 390.2L129.7 342.7C128.8 335.3 128.4 327.7 128.4 320C128.4 312.3 128.9 304.7 129.7 297.3L76.3 249.8C64.9 239.7 62.3 223 69.8 209.9L99.7 158.1C107.3 144.9 123.1 138.9 137.5 143.7L205.3 166.2C217.4 157.1 230.6 149.5 244.6 143.4L259.1 73.5zM320.3 400C364.5 399.8 400.2 363.9 400 319.7C399.8 275.5 363.9 239.8 319.7 240C275.5 240.2 239.8 276.1 240 320.3C240.2 364.5 276.1 400.2 320.3 400z"/></svg></button>
     <button id="newChatBtn" class="icon-btn" type="button" aria-label="Новый чат">+</button>
   </header>
 
@@ -1275,12 +1854,11 @@ body {
       <button id="settingsClose" type="button" aria-label="Закрыть">&#215;</button>
     </div>
     <div id="settingsBody">
-      <div class="settings-label">Подключение</div>
-      <input id="apiBaseInput" type="text" placeholder="https://tokenharbor.ai/v1" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-      <input id="apiKeyInput" type="password" placeholder="API-ключ" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-      <button id="apiSaveBtn" type="button" class="settings-save">Сохранить</button>
-      <div id="apiStatus" class="settings-current"></div>
-      <div class="settings-hint">Ключ хранится только на этом устройстве и не отправляется никуда, кроме выбранного API.</div>
+      <div class="settings-label">Провайдеры</div>
+      <div id="providerList" class="provider-list"></div>
+      <button id="addProviderBtn" type="button" class="small-btn add-provider">+ Добавить провайдера</button>
+      <div id="providerStatus" class="settings-current"></div>
+      <div class="settings-hint">Ключи хранятся только на этом устройстве. Если ключ не срабатывает, приложение само переходит к следующему в списке.</div>
 
       <div class="settings-label">Оформление</div>
       <div id="themeList" class="theme-list"></div>
@@ -1309,6 +1887,10 @@ body {
       <button id="newChatSide" class="small-btn" type="button">+ Новый</button>
     </div>
     <ul id="chatList"></ul>
+
+    <div id="sidebarFoot">
+      <button id="settingsBtn" type="button" class="sidebar-settings" aria-label="Настройки"><svg viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path fill="currentColor" d="M259.1 73.5C262.1 58.7 275.2 48 290.4 48L350.2 48C365.4 48 378.5 58.7 381.5 73.5L396 143.5C410.1 149.5 423.3 157.2 435.3 166.3L503.1 143.8C517.5 139 533.3 145 540.9 158.2L570.8 210C578.4 223.2 575.7 239.8 564.3 249.9L511 297.3C511.9 304.7 512.3 312.3 512.3 320C512.3 327.7 511.8 335.3 511 342.7L564.4 390.2C575.8 400.3 578.4 417 570.9 430.1L541 481.9C533.4 495 517.6 501.1 503.2 496.3L435.4 473.8C423.3 482.9 410.1 490.5 396.1 496.6L381.7 566.5C378.6 581.4 365.5 592 350.4 592L290.6 592C275.4 592 262.3 581.3 259.3 566.5L244.9 496.6C230.8 490.6 217.7 482.9 205.6 473.8L137.5 496.3C123.1 501.1 107.3 495.1 99.7 481.9L69.8 430.1C62.2 416.9 64.9 400.3 76.3 390.2L129.7 342.7C128.8 335.3 128.4 327.7 128.4 320C128.4 312.3 128.9 304.7 129.7 297.3L76.3 249.8C64.9 239.7 62.3 223 69.8 209.9L99.7 158.1C107.3 144.9 123.1 138.9 137.5 143.7L205.3 166.2C217.4 157.1 230.6 149.5 244.6 143.4L259.1 73.5zM320.3 400C364.5 399.8 400.2 363.9 400 319.7C399.8 275.5 363.9 239.8 319.7 240C275.5 240.2 239.8 276.1 240 320.3C240.2 364.5 276.1 400.2 320.3 400z"/></svg><span>Настройки</span></button>
+    </div>
   </aside>
 
   <main id="messages"></main>
@@ -1319,20 +1901,20 @@ body {
   </div>
 
   <form id="composer" action="#" autocomplete="off">
-    <label id="camBtn" for="fileInput" aria-label="Снять на камеру">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.833" d="m17.867 9.208-7.659 7.659a5.003 5.003 0 1 1-7.075-7.075l7.659-7.659a3.335 3.335 0 1 1 4.716 4.717l-7.666 7.658a1.667 1.667 0 1 1-2.359-2.358l7.075-7.067"/></svg>
-    </label>
+    <label id="camBtn" for="fileInput" aria-label="Снять на камеру"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M23 19a5 5 0 1 1-10 0 5 5 0 0 1 10 0"></path><path fill-rule="evenodd" d="M21.557 5c1.034 0 1.64.304 2.235 1.01l.307.382c.2.252.479.6.77.963.546.68 1.657 1.433 2.676 1.433h.682c3.273 0 4.773 2.02 4.773 5.387v10.438C33 27.588 30.558 30 27.546 30H8.455C5.442 30 3 27.588 3 24.613V14.175c0-3.367 1.5-5.387 4.773-5.387h.682c1.02 0 2.13-.753 2.676-1.433l1.077-1.346C12.802 5.304 13.408 5 14.443 5zM25 19a7 7 0 1 1-14 0 7 7 0 0 1 14 0" clip-rule="evenodd"></path></g></svg></label>
     <input id="fileInput" class="visually-hidden" type="file" accept="image/*" capture="environment">
-    <label id="galleryBtn" for="galleryInput" aria-label="Выбрать из галереи">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.7" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m4.5 17.5 4.6-4.6 3.4 3.4 2.6-2.6 4.4 4.3"/></svg>
-    </label>
+    <label id="galleryBtn" for="galleryInput" aria-label="Выбрать из галереи"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24.5 4h-17A3.5 3.5 0 0 0 4 7.5v17A3.5 3.5 0 0 0 7.5 28h17a3.5 3.5 0 0 0 3.5-3.5v-17A3.5 3.5 0 0 0 24.5 4m-9.833 18.013 4.265-5.495a.5.5 0 0 1 .795.006l5.006 6.676a.5.5 0 0 1-.4.8H7.69a.5.5 0 0 1-.395-.807l3.657-4.702a.5.5 0 0 1 .78-.012z"></path></svg></label>
     <input id="galleryInput" class="visually-hidden" type="file" accept="image/*">
     <textarea id="input" rows="1" placeholder="Сообщение..." autocomplete="off" autocorrect="on" autocapitalize="sentences"></textarea>
-    <button id="sendBtn" type="submit" aria-label="Отправить">&#10148;</button>
-    <button id="stopBtn" type="button" aria-label="Стоп" style="display:none">&#9632;</button>
+    <button id="sendBtn" type="submit" aria-label="Отправить"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 7c9.389 0 17 7.611 17 17s-7.611 17-17 17S7 33.389 7 24 14.611 7 24 7m0 10h-.018l-.071.004za1 1 0 0 0-.52.146 1 1 0 0 0-.097.067l-.008.007-.082.073-5.5 5.5a1 1 0 0 0 1.414 1.414L23 20.414V30.5a1 1 0 1 0 2 0V20.414l3.793 3.793a1 1 0 0 0 1.414-1.414l-5.5-5.5-.082-.073-.008-.007.09.08a1 1 0 0 0-.559-.282 1 1 0 0 0-.129-.01z"></path></svg></button>
+    <button id="stopBtn" type="button" aria-label="Остановить" style="display:none"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 0c8.837 0 16 7.163 16 16s-7.163 16-16 16S0 24.837 0 16 7.163 0 16 0m-2.8 10c-1.12 0-1.68 0-2.108.218a2 2 0 0 0-.874.874C10 11.52 10 12.08 10 13.2v5.6c0 1.12 0 1.68.218 2.108a2 2 0 0 0 .874.874C11.52 22 12.08 22 13.2 22h5.6c1.12 0 1.68 0 2.108-.218a2 2 0 0 0 .874-.874C22 20.48 22 19.92 22 18.8v-5.6c0-1.12 0-1.68-.218-2.108a2 2 0 0 0-.874-.874C20.48 10 19.92 10 18.8 10z"></path></svg></button>
   </form>
 
 </div>
+
+<div id="modelPicker"><div id="modelPickerPanel"><div id="modelPickerHead"><span>Выбор модели</span><button id="modelPickerClose" type="button" aria-label="Закрыть">&#215;</button></div><div id="modelPickerList"></div></div></div>
+
+<div id="lightbox"><img id="lightboxImg" alt="Фото"></div>
 
 <script>
 /**
@@ -1358,6 +1940,11 @@ body {
   var API_KEY_KEY = 'aichat_api_key';
   var DEFAULT_API_BASE = 'https://tokenharbor.ai/v1';
   var FALLBACK_MODEL = 'deepseek-v4.1-flash:free';
+  var PROVIDERS_KEY = 'aichat_providers_v2';
+  var SELECTED_KEY = 'aichat_selected_v2';
+  var PROVIDER_NAME = 'TokenHarbor';
+  var DEEPSEEK_ICON = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4D6BFE" d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"/></svg>';
+  var GEMINI_ICON = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gem0)"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gem1)"/><defs><linearGradient gradientUnits="userSpaceOnUse" id="gem0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"/><stop offset="1" stop-color="#08B962" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gem1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"/><stop offset="1" stop-color="#F94543" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gem2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"/><stop offset=".46" stop-color="#FABC12" stop-opacity="0"/></linearGradient></defs></svg>';
   var THEME_KEY = 'aichat_theme';
   var ACCENT_KEY = 'aichat_accent';
   var WALLPAPER_KEY = 'aichat_wallpaper';
@@ -1378,6 +1965,7 @@ body {
 
   var state = { chats: [], activeId: null, model: '' };
   var models = [];
+  var providers = [];
   var apiBase = DEFAULT_API_BASE;
   var apiKey = '';
   var theme = 'dark';
@@ -1390,92 +1978,420 @@ body {
   var streaming = null;
   var pendingImage = null;
   var toastTimer = null;
+  var ttsSupported = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  var ttsBtn = null;
+  var ttsUtterances = [];
   var mdRenderer = null;
   var hasTouch = ('ontouchstart' in window);
 
-  /* ---------------- конфигурация API (хранится локально на устройстве) ---------------- */
+  /* ---------------- провайдеры, ключи и модели ---------------- */
 
-  function loadConfig() {
-    var base = '';
-    var key = '';
-    try {
-      base = localStorage.getItem(API_BASE_KEY) || '';
-    } catch (e) {
-      base = '';
-    }
-    try {
-      key = localStorage.getItem(API_KEY_KEY) || '';
-    } catch (e2) {
-      key = '';
-    }
-    base = base.replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
-    apiBase = base || DEFAULT_API_BASE;
-    apiKey = key.replace(/^\s+|\s+$/g, '');
+  function uid(pfx) {
+    return pfx + nowMs().toString(36) + Math.floor(Math.random() * 100000).toString(36);
   }
 
-  function hasApiKey() {
-    return !!apiKey;
+  function hostOf(url) {
+    var m = /^[a-z]+:\/\/([^\/]+)/i.exec(String(url || ''));
+    return m ? m[1].toLowerCase() : '';
   }
 
-  /* Короткое название чата из ответа модели. */
-  function cleanTitle(raw) {
-    if (!raw) {
-      return '';
-    }
-    var title = String(raw).replace(/\r/g, '');
-    var nl = title.indexOf('\n');
-    if (nl !== -1) {
-      title = title.substring(0, nl);
-    }
-    title = title.replace(/[*`#]/g, '');
-    title = title.replace(/^[\s"'«»“”]+/, '').replace(/[\s"'«»“”]+$/, '');
-    title = title.replace(/[.!?,;:]+$/, '');
-    title = title.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
-    if (title.length > 60) {
-      title = title.substring(0, 60).replace(/\s+$/, '') + '...';
-    }
-    return title;
+  function isTokenHarbor(p) {
+    return hostOf(p && p.baseUrl).indexOf('tokenharbor') !== -1;
   }
 
-  function setApiStatus(msg, isErr) {
-    if (!els.apiStatus) {
+  function cleanModelLabel(text) {
+    var s = String(text || '');
+    s = s.replace(/\s*[\(\[]\s*[^\)\]]*free[^\)\]]*[\)\]]\s*/ig, ' ');
+    s = s.replace(/:\s*free\b/ig, '');
+    s = s.replace(/\bfree\b/ig, '');
+    s = s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    return s;
+  }
+
+  function prettyModel(id) {
+    var s = String(id || '');
+    s = s.replace(/:[^:]+$/, '');
+    var slash = s.lastIndexOf('/');
+    if (slash !== -1) { s = s.substring(slash + 1); }
+    s = s.replace(/-(ag|free|preview|latest)$/i, '');
+    s = s.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    var parts = s.split(' ');
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var w = parts[i];
+      if (!w) { continue; }
+      if (/^[0-9]/.test(w)) { out.push(w); }
+      else if (w.length <= 2) { out.push(w.toUpperCase()); }
+      else { out.push(w.charAt(0).toUpperCase() + w.substring(1)); }
+    }
+    return out.join(' ');
+  }
+
+  function modelIconKind(id, label) {
+    var h = String(id) + ' ' + String(label);
+    if (/deepseek/i.test(h)) { return 'deepseek'; }
+    if (/gemini|google/i.test(h)) { return 'gemini'; }
+    return '';
+  }
+
+  function defaultProviders() {
+    return [{
+      id: 'tokenharbor',
+      name: 'TokenHarbor',
+      baseUrl: DEFAULT_API_BASE,
+      keys: [],
+      activeKey: 0,
+      models: []
+    }];
+  }
+
+  function loadProviders() {
+    var arr = null;
+    try { arr = JSON.parse(localStorage.getItem(PROVIDERS_KEY) || 'null'); } catch (e) { arr = null; }
+    if (!arr || !arr.length) {
+      arr = defaultProviders();
+      var oldBase = '';
+      var oldKey = '';
+      try { oldBase = localStorage.getItem(API_BASE_KEY) || ''; } catch (e2) { oldBase = ''; }
+      try { oldKey = localStorage.getItem(API_KEY_KEY) || ''; } catch (e3) { oldKey = ''; }
+      if (oldKey) {
+        arr[0].keys = [oldKey.replace(/^\s+|\s+$/g, '')];
+        if (oldBase) { arr[0].baseUrl = oldBase.replace(/^\s+|\s+$/g, '').replace(/\/+$/, ''); }
+      }
+    }
+    var i, k;
+    for (i = 0; i < arr.length; i++) {
+      var p = arr[i];
+      if (!p.id) { p.id = uid('p'); }
+      if (!p.baseUrl) { p.baseUrl = DEFAULT_API_BASE; }
+      p.baseUrl = String(p.baseUrl).replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
+      if (!p.name) { p.name = isTokenHarbor(p) ? 'TokenHarbor' : 'Провайдер'; }
+      if (Object.prototype.toString.call(p.keys) !== '[object Array]') { p.keys = []; }
+      var clean = [];
+      for (k = 0; k < p.keys.length; k++) {
+        var kv = String(p.keys[k] || '').replace(/^\s+|\s+$/g, '');
+        if (kv) { clean.push(kv); }
+      }
+      p.keys = clean;
+      if (Object.prototype.toString.call(p.models) !== '[object Array]') { p.models = []; }
+      if (typeof p.activeKey !== 'number' || p.activeKey < 0 || p.activeKey >= p.keys.length) { p.activeKey = 0; }
+    }
+    providers = arr;
+  }
+
+  function saveProviders() {
+    try { localStorage.setItem(PROVIDERS_KEY, JSON.stringify(providers)); } catch (e) { /* ignore */ }
+  }
+
+  function getProvider(id) {
+    for (var i = 0; i < providers.length; i++) {
+      if (providers[i].id === id) { return providers[i]; }
+    }
+    return null;
+  }
+
+  function hasUsableProvider() {
+    for (var i = 0; i < providers.length; i++) {
+      if (providers[i].keys && providers[i].keys.length) { return true; }
+    }
+    return false;
+  }
+
+  function keysOf(p) {
+    if (!p || !p.keys || !p.keys.length) { return ['']; }
+    return p.keys;
+  }
+
+  function activeKeyOf(p) {
+    var ks = keysOf(p);
+    var idx = (p && p.activeKey) || 0;
+    if (idx < 0 || idx >= ks.length) { idx = 0; }
+    return ks[idx];
+  }
+
+  function keyOrder(p) {
+    var ks = keysOf(p);
+    var start = (p && p.activeKey) || 0;
+    if (start < 0 || start >= ks.length) { start = 0; }
+    var order = [];
+    for (var i = 0; i < ks.length; i++) { order.push((start + i) % ks.length); }
+    return order;
+  }
+
+  function splitRef(ref) {
+    var s = String(ref || '');
+    var k = s.indexOf('::');
+    if (k === -1) { return { providerId: '', modelId: s }; }
+    return { providerId: s.substring(0, k), modelId: s.substring(k + 2) };
+  }
+
+  function makeRef(pid, mid) {
+    return String(pid) + '::' + String(mid);
+  }
+
+  function modelIdOf(ref) {
+    return splitRef(ref).modelId;
+  }
+
+  function providerForRef(ref) {
+    var pid = splitRef(ref).providerId;
+    var p = pid ? getProvider(pid) : null;
+    if (!p) { p = providers.length ? providers[0] : null; }
+    return p;
+  }
+
+  function activeProvider() {
+    return providerForRef(state.model);
+  }
+
+  function setProviderStatus(msg, isErr) {
+    if (!els.providerStatus) { return; }
+    els.providerStatus.textContent = msg || '';
+    els.providerStatus.className = 'settings-current' + (isErr ? ' error' : '');
+  }
+
+  function renderProviderList() {
+    var box = els.providerList;
+    if (!box) { return; }
+    box.innerHTML = '';
+    for (var i = 0; i < providers.length; i++) {
+      box.appendChild(buildProviderCard(providers[i]));
+    }
+  }
+
+  function buildProviderCard(p) {
+    var card = document.createElement('div');
+    card.className = 'provider-card';
+
+    var head = document.createElement('div');
+    head.className = 'provider-head';
+
+    var nameIn = document.createElement('input');
+    nameIn.className = 'prov-input prov-name';
+    nameIn.type = 'text';
+    nameIn.value = p.name || '';
+    nameIn.placeholder = 'Название';
+    nameIn.setAttribute('autocorrect', 'off');
+    nameIn.setAttribute('autocapitalize', 'none');
+    head.appendChild(nameIn);
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'prov-del';
+    del.innerHTML = '&times;';
+    del.setAttribute('aria-label', 'Удалить провайдера');
+    del.onclick = (function (pid) {
+      return function () { removeProvider(pid); };
+    })(p.id);
+    head.appendChild(del);
+    card.appendChild(head);
+
+    var urlIn = document.createElement('input');
+    urlIn.className = 'prov-input prov-url';
+    urlIn.type = 'text';
+    urlIn.value = p.baseUrl || '';
+    urlIn.placeholder = 'https://api.example.com/v1';
+    urlIn.setAttribute('autocorrect', 'off');
+    urlIn.setAttribute('autocapitalize', 'none');
+    urlIn.setAttribute('spellcheck', 'false');
+    card.appendChild(urlIn);
+
+    var keysTa = document.createElement('textarea');
+    keysTa.className = 'prov-input prov-keys';
+    keysTa.rows = 3;
+    keysTa.placeholder = 'API-ключи, по одному на строку';
+    keysTa.value = (p.keys || []).join('\n');
+    keysTa.setAttribute('autocorrect', 'off');
+    keysTa.setAttribute('autocapitalize', 'none');
+    keysTa.setAttribute('spellcheck', 'false');
+    card.appendChild(keysTa);
+
+    var meta = document.createElement('div');
+    meta.className = 'provider-meta';
+    meta.textContent = (p.keys && p.keys.length) ? ('Ключей: ' + p.keys.length + ' \u00b7 активный \u2116' + ((p.activeKey || 0) + 1)) : 'Ключей нет';
+    card.appendChild(meta);
+
+    var actions = document.createElement('div');
+    actions.className = 'provider-actions';
+    var save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'small-btn';
+    save.textContent = 'Сохранить';
+    save.onclick = (function (pid, nI, uI, kT) {
+      return function () { saveProviderFromCard(pid, nI, uI, kT); };
+    })(p.id, nameIn, urlIn, keysTa);
+    actions.appendChild(save);
+    card.appendChild(actions);
+
+    return card;
+  }
+
+  function saveProviderFromCard(pid, nameIn, urlIn, keysTa) {
+    var p = getProvider(pid);
+    if (!p) { return; }
+    p.name = (nameIn.value || '').replace(/^\s+|\s+$/g, '');
+    p.baseUrl = (urlIn.value || '').replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
+    if (!p.baseUrl) { p.baseUrl = DEFAULT_API_BASE; }
+    if (!p.name) { p.name = isTokenHarbor(p) ? 'TokenHarbor' : 'Провайдер'; }
+    var raw = String(keysTa.value || '').split('\n');
+    var keys = [];
+    for (var i = 0; i < raw.length; i++) {
+      var kv = raw[i].replace(/^\s+|\s+$/g, '');
+      if (kv) { keys.push(kv); }
+    }
+    p.keys = keys;
+    p.activeKey = 0;
+    if (isTokenHarbor(p)) { p.models = tokenHarborModels(); }
+    saveProviders();
+    setProviderStatus('Сохранено. Загружаю модели...', false);
+    renderProviderList();
+    loadModels();
+    if (isTokenHarbor(p)) {
+      setProviderStatus('Ключи сохранены', false);
+    }
+  }
+
+  function addProvider() {
+    providers.push({ id: uid('p'), name: 'Новый провайдер', baseUrl: '', keys: [], activeKey: 0, models: [] });
+    saveProviders();
+    renderProviderList();
+    setProviderStatus('Заполните название, адрес API и ключи, затем «Сохранить».', false);
+  }
+
+  function removeProvider(pid) {
+    if (providers.length <= 1) {
+      setProviderStatus('Нужен хотя бы один провайдер.', true);
       return;
     }
-    els.apiStatus.textContent = msg || '';
-    els.apiStatus.className = 'settings-current' + (isErr ? ' error' : '');
+    var out = [];
+    for (var i = 0; i < providers.length; i++) {
+      if (providers[i].id !== pid) { out.push(providers[i]); }
+    }
+    providers = out;
+    saveProviders();
+    renderProviderList();
+    loadModels();
   }
 
   function updateConnectionFields() {
-    if (els.apiBaseInput) {
-      els.apiBaseInput.value = apiBase;
+    renderProviderList();
+  }
+
+  function tokenHarborModels() {
+    return [{ id: FALLBACK_MODEL, label: 'DeepSeek V4.1 Flash' }];
+  }
+
+  function modelByRef(ref) {
+    for (var i = 0; i < models.length; i++) {
+      if (makeRef(models[i].providerId, models[i].id) === ref) { return models[i]; }
     }
-    if (els.apiKeyInput) {
-      els.apiKeyInput.value = apiKey;
+    return null;
+  }
+
+  function buildModels() {
+    var list = [];
+    var i, j;
+    for (i = 0; i < providers.length; i++) {
+      var p = providers[i];
+      if (!p.keys || !p.keys.length) { continue; }
+      if (!p.models || !p.models.length) { continue; }
+      for (j = 0; j < p.models.length; j++) {
+        var m = p.models[j];
+        var mid = String(m.id);
+        var mlabel = cleanModelLabel(m.label || prettyModel(mid)) || prettyModel(mid);
+        list.push({
+          providerId: p.id,
+          providerName: p.name,
+          id: mid,
+          label: mlabel,
+          icon: modelIconKind(mid, mlabel)
+        });
+      }
+    }
+    models = list;
+  }
+
+  function chooseDefaultModel() {
+    var saved = '';
+    try { saved = localStorage.getItem(SELECTED_KEY) || ''; } catch (e) { saved = ''; }
+    if (saved && modelByRef(saved)) {
+      state.model = saved;
+      return;
+    }
+    if (models.length) {
+      state.model = makeRef(models[0].providerId, models[0].id);
+      try { localStorage.setItem(SELECTED_KEY, state.model); } catch (e2) { /* ignore */ }
+    } else {
+      state.model = '';
     }
   }
 
-  function saveConfig() {
-    var base = els.apiBaseInput ? els.apiBaseInput.value : '';
-    var key = els.apiKeyInput ? els.apiKeyInput.value : '';
-    base = base.replace(/^\s+|\s+$/g, '').replace(/\/+$/, '');
-    key = key.replace(/^\s+|\s+$/g, '');
-    if (!base) {
-      base = DEFAULT_API_BASE;
+  function refreshModelUI() {
+    buildModels();
+    chooseDefaultModel();
+    updateSettingsCurrent();
+    renderModelList(els.settingsSearch ? els.settingsSearch.value : '');
+    refreshEmptyState();
+  }
+
+  function loadModels() {
+    var i;
+    for (i = 0; i < providers.length; i++) {
+      if (isTokenHarbor(providers[i])) {
+        providers[i].models = tokenHarborModels();
+      }
     }
-    try {
-      localStorage.setItem(API_BASE_KEY, base);
-      localStorage.setItem(API_KEY_KEY, key);
-    } catch (e) {
-      /* ignore */
-    }
-    apiBase = base;
-    apiKey = key;
-    if (!key) {
-      setApiStatus('Укажите API-ключ', true);
+    saveProviders();
+    refreshModelUI();
+    if (!hasUsableProvider()) {
+      setProviderStatus('Добавьте хотя бы один ключ.', true);
       return;
     }
-    setApiStatus('Сохранено. Загружаю список моделей...', false);
-    loadModels();
+    for (i = 0; i < providers.length; i++) {
+      if (isTokenHarbor(providers[i])) { continue; }
+      if (providers[i].keys && providers[i].keys.length) {
+        fetchProviderModels(providers[i]);
+      }
+    }
+  }
+
+  function fetchProviderModels(p) {
+    var ks = keysOf(p);
+    var pos = 0;
+    function tryKey() {
+      if (pos >= ks.length || !ks[pos]) {
+        setProviderStatus('Не удалось получить модели: ' + p.name, true);
+        return;
+      }
+      var key = ks[pos];
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', p.baseUrl + '/models', true);
+      try {
+        xhr.setRequestHeader('Authorization', 'Bearer ' + key);
+        xhr.setRequestHeader('Accept', 'application/json');
+      } catch (e) { /* ignore */ }
+      xhr.onload = function () {
+        if (xhr.status < 200 || xhr.status >= 300) { pos++; tryKey(); return; }
+        var list = [];
+        try {
+          var obj = JSON.parse(xhr.responseText);
+          var data = (obj && obj.data) ? obj.data : (obj && obj.length ? obj : []);
+          for (var i = 0; i < data.length; i++) {
+            var id = data[i].id || data[i].name;
+            if (!id) { continue; }
+            list.push({ id: String(id), label: prettyModel(id) });
+          }
+        } catch (e2) { list = []; }
+        p.models = list;
+        p.activeKey = (pos < ks.length) ? pos : 0;
+        saveProviders();
+        refreshModelUI();
+        setProviderStatus('Модели загружены: ' + p.name + ' (' + list.length + ')', false);
+      };
+      xhr.onerror = function () { pos++; tryKey(); };
+      try { xhr.send(); } catch (e3) { pos++; tryKey(); }
+    }
+    tryKey();
   }
 
   /* ---------------- оформление: темы, акцент, обои ---------------- */
@@ -1806,6 +2722,127 @@ body {
     toastTimer = setTimeout(function () {
       t.className = '';
     }, 1600);
+  }
+
+  /* ---------------- просмотр фото ---------------- */
+
+  function openLightbox(src) {
+    if (!src || !els.lightbox || !els.lightboxImg) {
+      return;
+    }
+    els.lightboxImg.src = src;
+    els.lightbox.className = 'show';
+  }
+
+  function closeLightbox() {
+    if (!els.lightbox) {
+      return;
+    }
+    els.lightbox.className = '';
+    if (els.lightboxImg) {
+      els.lightboxImg.src = '';
+    }
+  }
+
+  /* ---------------- озвучка ответов (Web Speech API) ---------------- */
+
+  function toSpeechText(src) {
+    var s = String(src || '');
+    s = s.replace(/\r/g, '');
+    s = s.replace(/```[\s\S]*?```/g, ' (код) ');
+    s = s.replace(/~~~[\s\S]*?~~~/g, ' (код) ');
+    s = s.replace(/\$\$([\s\S]*?)\$\$/g, ' $1 ');
+    s = s.replace(/\$([^$\n]+)\$/g, ' $1 ');
+    s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
+    s = s.replace(/\[([^\]]*)\]\([^)]*\)/g, ' $1 ');
+    s = s.replace(/<[^>]+>/g, ' ');
+    s = s.replace(/^[ \t]*#{1,6}[ \t]*/gm, '');
+    s = s.replace(/^[ \t]*[>\-\*\+][ \t]+/gm, '');
+    s = s.replace(/^[ \t]*\d+\.[ \t]+/gm, '');
+    s = s.replace(/[*_`~]/g, '');
+    s = s.replace(/\|/g, ' ');
+    s = s.replace(/[ \t]+/g, ' ');
+    s = s.replace(/\n{3,}/g, '\n\n');
+    s = s.replace(/^\s+|\s+$/g, '');
+    return s;
+  }
+
+  function splitSpeech(text, maxLen) {
+    var parts = [];
+    var s = String(text || '');
+    while (s.length > maxLen) {
+      var cut = s.lastIndexOf('\n', maxLen);
+      if (cut < maxLen * 0.5) {
+        cut = s.lastIndexOf('. ', maxLen);
+        if (cut !== -1) { cut += 2; }
+      }
+      if (cut < maxLen * 0.5) {
+        cut = s.lastIndexOf(' ', maxLen);
+      }
+      if (cut <= 0) { cut = maxLen; }
+      var piece = s.substring(0, cut).replace(/^\s+|\s+$/g, '');
+      if (piece) { parts.push(piece); }
+      s = s.substring(cut).replace(/^\s+/, '');
+    }
+    if (s) { parts.push(s); }
+    return parts;
+  }
+
+  function setSpeakBtn(btn, active) {
+    if (!btn) { return; }
+    btn.textContent = active ? 'Стоп' : 'Озвучить';
+  }
+
+  function finishSpeaking() {
+    if (ttsBtn) {
+      setSpeakBtn(ttsBtn, false);
+      ttsBtn = null;
+    }
+    ttsUtterances = [];
+  }
+
+  function stopSpeaking() {
+    if (!ttsSupported) { return; }
+    ttsUtterances = [];
+    try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    if (ttsBtn) {
+      setSpeakBtn(ttsBtn, false);
+      ttsBtn = null;
+    }
+  }
+
+  function toggleSpeak(text, btn) {
+    if (!ttsSupported) { return; }
+    if (ttsBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var speech = toSpeechText(text);
+    if (!speech) {
+      showToast('Нечего озвучивать');
+      return;
+    }
+    var chunks = splitSpeech(speech, 200);
+    if (!chunks.length) { return; }
+    ttsBtn = btn;
+    setSpeakBtn(btn, true);
+    var lang = /[а-яё]/i.test(speech) ? 'ru-RU' : 'en-US';
+    var refs = [];
+    var last = chunks.length - 1;
+    var i;
+    for (i = 0; i <= last; i++) {
+      (function (idx) {
+        var u = new SpeechSynthesisUtterance(chunks[idx]);
+        u.lang = lang;
+        u.rate = 1;
+        u.onend = function () { if (idx === last) { finishSpeaking(); } };
+        u.onerror = function () { if (idx === last) { finishSpeaking(); } };
+        refs.push(u);
+        try { window.speechSynthesis.speak(u); } catch (e) { /* ignore */ }
+      })(i);
+    }
+    ttsUtterances = refs;
   }
 
   /* ---------------- формулы и Markdown ---------------- */
@@ -2309,35 +3346,159 @@ body {
 
     bubble.appendChild(content);
 
-    if (msg.role === 'assistant') {
-      var tools = document.createElement('div');
-      tools.className = 'msg-tools';
-      var copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'copy-btn';
-      copyBtn.appendChild(document.createTextNode('Копировать'));
-      copyBtn.onclick = function () {
+    var tools = document.createElement('div');
+    tools.className = 'msg-tools';
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'copy-btn';
+    copyBtn.appendChild(document.createTextNode('Копировать'));
+    copyBtn.onclick = function () {
+      var chat = getActiveChat();
+      var m = chat ? chat.messages[index] : null;
+      if (m) {
+        copyText(m.content || '');
+      }
+    };
+    tools.appendChild(copyBtn);
+    if (msg.role === 'assistant' && ttsSupported) {
+      var speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'copy-btn speak-btn';
+      speakBtn.appendChild(document.createTextNode('Озвучить'));
+      speakBtn.onclick = function () {
         var chat = getActiveChat();
         var m = chat ? chat.messages[index] : null;
-        if (m) {
-          copyText(m.content || '');
-        }
+        toggleSpeak(m ? m.content : '', speakBtn);
       };
-      tools.appendChild(copyBtn);
-      bubble.appendChild(tools);
+      tools.appendChild(speakBtn);
     }
+    bubble.appendChild(tools);
 
     wrap.appendChild(bubble);
     return { wrap: wrap, content: content };
   }
 
+  function greetingText() {
+    var h = new Date().getHours();
+    if (h >= 5 && h < 12) { return 'Доброе утро'; }
+    if (h >= 12 && h < 18) { return 'Добрый день'; }
+    if (h >= 18 && h < 23) { return 'Добрый вечер'; }
+    return 'Доброй ночи';
+  }
+
+  function modelIconSvg(m) {
+    var kind = (m && m.icon) ? m.icon : '';
+    if (kind === 'deepseek') { return DEEPSEEK_ICON; }
+    if (kind === 'gemini') { return GEMINI_ICON; }
+    return '';
+  }
+
+  function openModelPicker() {
+    var box = document.getElementById('modelPicker');
+    var list = document.getElementById('modelPickerList');
+    if (!box || !list) { return; }
+    if (!models.length) { showToast('Модели ещё не загружены'); return; }
+    list.innerHTML = '';
+    var i;
+    for (i = 0; i < models.length; i++) {
+      (function (mm) {
+        var ref = makeRef(mm.providerId, mm.id);
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'model-pick-item' + (ref === state.model ? ' active' : '');
+        var ic = document.createElement('span');
+        ic.className = 'em-icon';
+        ic.innerHTML = modelIconSvg(mm);
+        if (!modelIconSvg(mm)) { ic.style.display = 'none'; }
+        item.appendChild(ic);
+        var lb = document.createElement('span');
+        lb.className = 'em-label';
+        lb.textContent = mm.label;
+        item.appendChild(lb);
+        item.onclick = function () {
+          selectModel(ref);
+          closeModelPicker();
+        };
+        list.appendChild(item);
+      })(models[i]);
+    }
+    box.className = 'show';
+  }
+
+  function closeModelPicker() {
+    var box = document.getElementById('modelPicker');
+    if (box) { box.className = ''; }
+  }
+
+  function buildEmptyState() {
+    var wrap = document.createElement('div');
+    wrap.className = 'empty-state';
+
+    var head = document.createElement('div');
+    head.className = 'empty-head';
+    var icon = document.createElement('img');
+    icon.className = 'empty-icon';
+    icon.src = 'apple-touch-icon.png';
+    icon.alt = '';
+    icon.onerror = function () { icon.style.display = 'none'; };
+    head.appendChild(icon);
+    var txt = document.createElement('div');
+    txt.className = 'empty-text';
+    var g = document.createElement('div');
+    g.className = 'empty-greeting';
+    g.textContent = greetingText();
+    txt.appendChild(g);
+    var sub = document.createElement('div');
+    sub.className = 'empty-sub';
+    sub.textContent = 'Чем займёмся?';
+    txt.appendChild(sub);
+    head.appendChild(txt);
+    wrap.appendChild(head);
+
+    if (models.length) {
+      var cur = modelByRef(state.model);
+      if (!cur) { cur = models[0]; }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'empty-model-btn';
+      var ci = document.createElement('span');
+      ci.className = 'em-icon';
+      ci.innerHTML = modelIconSvg(cur);
+      if (!modelIconSvg(cur)) { ci.style.display = 'none'; }
+      btn.appendChild(ci);
+      var cl = document.createElement('span');
+      cl.className = 'em-label';
+      cl.textContent = cur.label;
+      btn.appendChild(cl);
+      var car = document.createElement('span');
+      car.className = 'em-caret';
+      car.textContent = '\u25be';
+      btn.appendChild(car);
+      btn.onclick = openModelPicker;
+      wrap.appendChild(btn);
+    }
+
+    return wrap;
+  }
+
+  function refreshEmptyState() {
+    if (els.messages && els.messages.className === 'empty') {
+      els.messages.innerHTML = '';
+      els.messages.appendChild(buildEmptyState());
+    }
+  }
+
   function renderMessages() {
+    stopSpeaking();
     var box = els.messages;
     box.innerHTML = '';
+    box.className = '';
     viewEls = [];
     var chat = getActiveChat();
     updateTitle();
-    if (!chat) {
+    if (!chat || !chat.messages.length) {
+      box.className = 'empty';
+      box.appendChild(buildEmptyState());
       return;
     }
     var i;
@@ -2684,9 +3845,9 @@ body {
   function updateComposerState() {
     if (sending) {
       els.sendBtn.style.display = 'none';
-      els.stopBtn.style.display = 'block';
+      els.stopBtn.style.display = 'flex';
     } else {
-      els.sendBtn.style.display = 'block';
+      els.sendBtn.style.display = 'flex';
       els.stopBtn.style.display = 'none';
     }
     els.sendBtn.disabled = sending;
@@ -2720,7 +3881,7 @@ body {
       }
     }
     return {
-      model: state.model || chat.model || '',
+      model: modelIdOf(state.model) || modelIdOf(chat.model) || FALLBACK_MODEL,
       messages: msgs,
       stream: true
     };
@@ -2754,51 +3915,37 @@ body {
   /* ---------------- название чата через ИИ ---------------- */
 
   function generateChatTitle(chat, userText, aiText) {
-    if (!apiKey) {
-      return;
-    }
+    var p = activeProvider();
+    if (!p || !p.keys || !p.keys.length) { return; }
     var xhr = new XMLHttpRequest();
-    xhr.open('POST', apiBase + '/chat/completions', true);
+    xhr.open('POST', p.baseUrl + '/chat/completions', true);
     xhr.setRequestHeader('Content-Type', 'application/json; charset=utf-8');
-    xhr.setRequestHeader('Authorization', 'Bearer ' + apiKey);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + activeKeyOf(p));
     xhr.onload = function () {
-      if (xhr.status < 200 || xhr.status >= 300) {
-        return;
-      }
+      if (xhr.status < 200 || xhr.status >= 300) { return; }
       var content = '';
       try {
         var obj = JSON.parse(xhr.responseText);
         if (obj && obj.choices && obj.choices.length) {
           var msg = obj.choices[0].message;
-          if (msg && typeof msg.content === 'string') {
-            content = msg.content;
-          }
+          if (msg && typeof msg.content === 'string') { content = msg.content; }
         }
-      } catch (e) {
-        return;
-      }
+      } catch (e) { return; }
       var title = cleanTitle(content);
-      if (!title) {
-        return;
-      }
+      if (!title) { return; }
       var current = findChat(chat.id);
-      if (!current) {
-        return;
-      }
+      if (!current) { return; }
       current.title = title;
       saveState();
       renderChatList();
-      if (state.activeId === chat.id) {
-        updateTitle();
-      }
+      if (state.activeId === chat.id) { updateTitle(); }
     };
-    xhr.onerror = function () {
-      /* не критично: останется заголовок-заглушка */
-    };
+    xhr.onerror = function () { /* не критично */ };
     var convo = 'Пользователь: ' + (userText || '') + '\nАссистент: ' + (aiText || '');
+    var mid = modelIdOf(state.model) || modelIdOf(chat.model) || FALLBACK_MODEL;
     try {
       xhr.send(JSON.stringify({
-        model: state.model || FALLBACK_MODEL,
+        model: mid,
         stream: false,
         max_tokens: 300,
         temperature: 0.3,
@@ -2807,9 +3954,7 @@ body {
           { role: 'user', content: convo }
         ]
       }));
-    } catch (e) {
-      /* ignore */
-    }
+    } catch (e) { /* ignore */ }
   }
 
   function startStream(chat, aiMsg, el, userText, wantTitle) {
@@ -2833,39 +3978,37 @@ body {
     sending = true;
     updateComposerState();
 
-    var xhr = new XMLHttpRequest();
-    stream.xhr = xhr;
-    currentXhr = xhr;
+    var prov = activeProvider();
+    var reqBase = (prov && prov.baseUrl) ? prov.baseUrl : DEFAULT_API_BASE;
+    var keyList = keysOf(prov);
+    var order = keyOrder(prov);
+    var keyPos = 0;
+    var attempt = 0;
+    var reqToken = 0;
+    var xhr = null;
+    var modelParam = modelIdOf(state.model) || modelIdOf(chat.model) || FALLBACK_MODEL;
 
     function paint() {
       if (stream.timer) {
         clearTimeout(stream.timer);
         stream.timer = null;
       }
-      if (!stream.el) {
-        return;
-      }
+      if (!stream.el) { return; }
       stream.el.innerHTML = renderMarkdown(stream.msg.content || '');
       stream.lastRender = nowMs();
       scrollToBottom(false);
     }
 
     function schedulePaint() {
-      if (stream.finished) {
-        return;
-      }
+      if (stream.finished) { return; }
       var wait = RENDER_INTERVAL - (nowMs() - stream.lastRender);
       if (wait <= 0) {
         paint();
       } else {
-        if (stream.timer) {
-          clearTimeout(stream.timer);
-        }
+        if (stream.timer) { clearTimeout(stream.timer); }
         stream.timer = setTimeout(function () {
           stream.timer = null;
-          if (stream.finished) {
-            return;
-          }
+          if (stream.finished) { return; }
           paint();
         }, wait);
       }
@@ -2875,33 +4018,16 @@ body {
       if (line && line.charAt(line.length - 1) === '\r') {
         line = line.substring(0, line.length - 1);
       }
-      if (line.indexOf('data:') !== 0) {
-        return;
-      }
+      if (line.indexOf('data:') !== 0) { return; }
       var data = line.substring(5);
-      if (data.charAt(0) === ' ') {
-        data = data.substring(1);
-      }
-      if (!data) {
-        return;
-      }
-      if (data === '[DONE]') {
-        return;
-      }
+      if (data.charAt(0) === ' ') { data = data.substring(1); }
+      if (!data || data === '[DONE]') { return; }
       var obj;
-      try {
-        obj = JSON.parse(data);
-      } catch (e) {
-        return;
-      }
+      try { obj = JSON.parse(data); } catch (e) { return; }
       if (obj && obj.error) {
-        if (typeof obj.error === 'string') {
-          stream.pendingError = obj.error;
-        } else if (obj.error.message) {
-          stream.pendingError = String(obj.error.message);
-        } else {
-          stream.pendingError = 'Ошибка API';
-        }
+        if (typeof obj.error === 'string') { stream.pendingError = obj.error; }
+        else if (obj.error.message) { stream.pendingError = String(obj.error.message); }
+        else { stream.pendingError = 'Ошибка API'; }
         return;
       }
       var delta = deltaFromResponse(obj);
@@ -2911,8 +4037,8 @@ body {
       }
     }
 
-    function pump() {
-      var full = xhr.responseText || '';
+    function pump(req) {
+      var full = req.responseText || '';
       if (full.length > stream.processed) {
         stream.buf += full.substring(stream.processed);
         stream.processed = full.length;
@@ -2922,39 +4048,27 @@ body {
       var i;
       for (i = 0; i < parts.length; i++) {
         handleLine(parts[i]);
-        if (stream.pendingError) {
-          return;
-        }
+        if (stream.pendingError) { return; }
       }
     }
 
     function finalize(reason) {
-      if (stream.finished) {
-        return;
-      }
+      if (stream.finished) { return; }
       stream.finished = true;
-
       if (stream.buf) {
         handleLine(stream.buf);
         stream.buf = '';
       }
-
       sending = false;
       currentXhr = null;
       updateComposerState();
-
       var err = stream.pendingError;
       if (err) {
-        if (stream.msg.content) {
-          stream.msg.content += '\n\n**Ошибка:** ' + err;
-        } else {
-          stream.msg.content = '**Ошибка:** ' + err;
-        }
+        if (stream.msg.content) { stream.msg.content += '\n\n**Ошибка:** ' + err; }
+        else { stream.msg.content = '**Ошибка:** ' + err; }
         stream.msg.error = true;
       } else if (reason === 'stop') {
-        if (!stream.msg.content) {
-          stream.msg.content = '_Генерация остановлена._';
-        }
+        if (!stream.msg.content) { stream.msg.content = '_Генерация остановлена._'; }
       } else if (reason === 'error') {
         if (!stream.msg.content) {
           stream.msg.content = '**Ошибка:** не удалось получить ответ.';
@@ -2963,116 +4077,136 @@ body {
       } else if (!stream.msg.content) {
         stream.msg.content = '_Пустой ответ._';
       }
-
       paint();
       saveState();
-
       if (!err && reason === 'done' && stream.wantTitle &&
           stream.msg.content && !stream.msg.error) {
         generateChatTitle(stream.chat, stream.userText, stream.msg.content);
       }
-
-      if (streaming === stream) {
-        streaming = null;
-      }
+      if (streaming === stream) { streaming = null; }
       scrollToBottom(false);
+    }
+
+    function tryFailover() {
+      if (!order || !order.length) { return false; }
+      if (keyList.length <= 1 && !keyList[0]) { return false; }
+      var old = xhr;
+      reqToken++;
+      if (old) { try { old.abort(); } catch (e) { /* ignore */ } }
+      if (attempt === 0) {
+        attempt = 1;
+      } else {
+        attempt = 0;
+        keyPos++;
+        if (keyPos >= order.length) { return false; }
+        if (prov) {
+          prov.activeKey = order[keyPos];
+          saveProviders();
+        }
+      }
+      launch();
+      return true;
+    }
+
+    function launch() {
+      stream.buf = '';
+      stream.processed = 0;
+      stream.pendingError = null;
+      var myToken = ++reqToken;
+      var req = new XMLHttpRequest();
+      xhr = req;
+      stream.xhr = req;
+      currentXhr = req;
+      var key = keyList[order[keyPos]] || '';
+      req.onprogress = function () {
+        if (stream.finished || myToken !== reqToken) { return; }
+        pump(req);
+        if (stream.pendingError) {
+          if (tryFailover()) { return; }
+          try { req.abort(); } catch (e) { /* ignore */ }
+          finalize('error');
+        }
+      };
+      req.onload = function () {
+        if (stream.finished || myToken !== reqToken) { return; }
+        pump(req);
+        if (stream.pendingError) {
+          if (!stream.msg.content && tryFailover()) { return; }
+          finalize('error');
+          return;
+        }
+        if (req.status < 200 || req.status >= 300) {
+          var msg = parseApiError(req.responseText, req.status);
+          if (!stream.msg.content && tryFailover()) { return; }
+          stream.pendingError = msg;
+          finalize('error');
+          return;
+        }
+        if (!stream.msg.content && req.responseText) {
+          var first = req.responseText.replace(/^\s+/, '').charAt(0);
+          if (first === '{') {
+            var maybe = parseApiError(req.responseText, req.status);
+            if (maybe && maybe !== 'HTTP ' + req.status) {
+              if (!stream.msg.content && tryFailover()) { return; }
+              stream.pendingError = maybe;
+              finalize('error');
+              return;
+            }
+          }
+        }
+        finalize(stream.userStopped ? 'stop' : 'done');
+      };
+      req.onerror = function () {
+        if (stream.finished || myToken !== reqToken) { return; }
+        if (!stream.msg.content && tryFailover()) { return; }
+        stream.pendingError = 'Ошибка сети. Проверьте интернет и адрес API.';
+        finalize('error');
+      };
+      req.ontimeout = function () {
+        if (stream.finished || myToken !== reqToken) { return; }
+        if (!stream.msg.content && tryFailover()) { return; }
+        stream.pendingError = 'Превышено время ожидания ответа.';
+        finalize('error');
+      };
+      req.onabort = function () {
+        if (stream.finished || myToken !== reqToken) { return; }
+        finalize(stream.userStopped ? 'stop' : 'error');
+      };
+      try {
+        req.open('POST', reqBase + '/chat/completions', true);
+        req.setRequestHeader('Content-Type', 'application/json; charset=utf-8');
+        req.setRequestHeader('Accept', 'text/event-stream');
+        req.setRequestHeader('Authorization', 'Bearer ' + key);
+        var payload = buildPayload(chat);
+        payload.model = modelParam;
+        req.send(JSON.stringify(payload));
+      } catch (e) {
+        if (myToken === reqToken) {
+          stream.pendingError = 'Не удалось отправить запрос: ' + e.message;
+          finalize('error');
+        }
+      }
     }
 
     stream.stop = function () {
       stream.userStopped = true;
       stream.pendingError = null;
       if (xhr && xhr.readyState !== 4) {
-        try {
-          xhr.abort();
-        } catch (e) {
-          finalize('stop');
-        }
+        try { xhr.abort(); } catch (e) { finalize('stop'); }
       } else {
         finalize('stop');
       }
     };
 
-    xhr.onprogress = function () {
-      if (stream.finished) {
-        return;
-      }
-      pump();
-      if (stream.pendingError) {
-        try {
-          xhr.abort();
-        } catch (e) {
-          /* ignore */
-        }
-        finalize('error');
-      }
-    };
-
-    xhr.onload = function () {
-      if (stream.finished) {
-        return;
-      }
-      pump();
-      if (stream.pendingError) {
-        finalize('error');
-        return;
-      }
-      if (xhr.status < 200 || xhr.status >= 300) {
-        stream.pendingError = parseApiError(xhr.responseText, xhr.status);
-        finalize('error');
-        return;
-      }
-      if (!stream.msg.content && xhr.responseText) {
-        var looksJson = xhr.responseText.replace(/^\s+/, '').charAt(0) === '{';
-        if (looksJson) {
-          var maybe = parseApiError(xhr.responseText, xhr.status);
-          if (maybe && maybe !== 'HTTP ' + xhr.status) {
-            stream.pendingError = maybe;
-            finalize('error');
-            return;
-          }
-        }
-      }
-      finalize(stream.userStopped ? 'stop' : 'done');
-    };
-
-    xhr.onerror = function () {
-      if (stream.finished) {
-        return;
-      }
-      stream.pendingError = 'Ошибка сети. Проверьте, что сервер запущен и телефон в той же Wi-Fi сети.';
-      finalize('error');
-    };
-
-    xhr.ontimeout = function () {
-      if (stream.finished) {
-        return;
-      }
-      stream.pendingError = 'Превышено время ожидания ответа.';
-      finalize('error');
-    };
-
-    xhr.onabort = function () {
-      finalize(stream.userStopped ? 'stop' : 'error');
-    };
-
-    try {
-      xhr.open('POST', apiBase + '/chat/completions', true);
-      xhr.setRequestHeader('Content-Type', 'application/json; charset=utf-8');
-      xhr.setRequestHeader('Accept', 'text/event-stream');
-      xhr.setRequestHeader('Authorization', 'Bearer ' + apiKey);
-      xhr.send(JSON.stringify(buildPayload(chat)));
-    } catch (e) {
-      stream.pendingError = 'Не удалось отправить запрос: ' + e.message;
-      finalize('error');
-    }
+    launch();
   }
 
   function sendMessage() {
     if (sending) {
       return;
     }
-    if (!apiKey) {
-      showToast('Укажите API-ключ в настройках');
+    if (!hasUsableProvider()) {
+      showToast('Добавьте API-ключ в настройках');
       openSettings();
       return;
     }
@@ -3130,77 +4264,66 @@ body {
 
   /* ---------------- модели ---------------- */
 
-  function modelLabel(id) {
-    var i;
-    for (i = 0; i < models.length; i++) {
-      var mid = models[i].id || models[i].name;
-      if (mid === id) {
-        return models[i].label || models[i].name || mid;
-      }
-    }
-    return id || '';
+  function modelLabel(ref) {
+    var m = modelByRef(ref);
+    if (m) { return m.label + ' \u00b7 ' + m.providerName; }
+    return ref || '';
   }
 
   function updateSettingsCurrent() {
-    if (!els.settingsCurrent) {
-      return;
-    }
-    if (state.model) {
+    if (!els.settingsCurrent) { return; }
+    if (state.model && modelByRef(state.model)) {
       els.settingsCurrent.textContent = 'Текущая модель: ' + modelLabel(state.model);
+    } else if (models.length) {
+      els.settingsCurrent.textContent = 'Выберите модель';
     } else {
-      els.settingsCurrent.textContent = 'Модель загружается';
+      els.settingsCurrent.textContent = 'Модель не выбрана';
     }
   }
 
   function renderModelList(filter) {
-    if (!els.modelList) {
-      return;
-    }
+    if (!els.modelList) { return; }
     var list = els.modelList;
     list.innerHTML = '';
     var query = String(filter || '').toLowerCase().replace(/^\s+|\s+$/g, '');
     if (!models.length) {
       var empty = document.createElement('div');
       empty.className = 'settings-current';
-      empty.textContent = 'Загрузка списка моделей';
+      empty.textContent = hasUsableProvider() ? 'Загрузка списка моделей' : 'Добавьте провайдера и ключ';
       list.appendChild(empty);
       return;
     }
     var shown = 0;
-    var i;
-    for (i = 0; i < models.length; i++) {
+    for (var i = 0; i < models.length; i++) {
       var m = models[i];
-      var id = m.id || m.name || String(m);
-      var label = m.label || m.name || id;
-      if (query) {
-        var hay = (String(label) + ' ' + String(id)).toLowerCase();
-        if (hay.indexOf(query) === -1) {
-          continue;
-        }
-      }
+      var ref = makeRef(m.providerId, m.id);
+      var hay = (m.label + ' ' + m.id + ' ' + m.providerName).toLowerCase();
+      if (query && hay.indexOf(query) === -1) { continue; }
       shown++;
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'model-item' + (id === state.model ? ' active' : '');
-
+      btn.className = 'model-item' + (ref === state.model ? ' active' : '');
+      var iconSvg = m.icon === 'gemini' ? GEMINI_ICON : (m.icon === 'deepseek' ? DEEPSEEK_ICON : '');
+      if (iconSvg) {
+        var ic = document.createElement('span');
+        ic.className = 'mi-icon';
+        ic.innerHTML = iconSvg;
+        btn.appendChild(ic);
+      }
+      var txt = document.createElement('span');
+      txt.className = 'mi-text';
       var lab = document.createElement('span');
       lab.className = 'mi-label';
-      lab.textContent = (id === state.model ? '\u2713 ' : '') + label;
-      btn.appendChild(lab);
-
-      if (String(id) !== String(label)) {
-        var sub = document.createElement('span');
-        sub.className = 'mi-id';
-        sub.textContent = id;
-        btn.appendChild(sub);
-      }
-
-      btn.onclick = (function (modelId) {
-        return function () {
-          selectModel(modelId);
-        };
-      })(id);
-
+      lab.textContent = (ref === state.model ? '\u2713 ' : '') + m.label;
+      txt.appendChild(lab);
+      var sub = document.createElement('span');
+      sub.className = 'mi-id';
+      sub.textContent = m.providerName + ' \u00b7 ' + m.id;
+      txt.appendChild(sub);
+      btn.appendChild(txt);
+      btn.onclick = (function (r) {
+        return function () { selectModel(r); };
+      })(ref);
       list.appendChild(btn);
     }
     if (!shown) {
@@ -3211,196 +4334,31 @@ body {
     }
   }
 
-  function selectModel(id) {
-    if (!id) {
-      return;
-    }
-    state.model = id;
-    try {
-      localStorage.setItem(MODEL_KEY, id);
-    } catch (e) {
-      /* ignore */
-    }
+  function selectModel(ref) {
+    if (!ref) { return; }
+    state.model = ref;
+    try { localStorage.setItem(SELECTED_KEY, ref); } catch (e) { /* ignore */ }
     var chat = getActiveChat();
-    if (chat) {
-      chat.model = id;
-      saveState();
-    }
+    if (chat) { chat.model = ref; saveState(); }
     updateSettingsCurrent();
     renderModelList(els.settingsSearch ? els.settingsSearch.value : '');
+    refreshEmptyState();
     closeSettings();
-    showToast('Модель: ' + modelLabel(id));
+    showToast('Модель: ' + modelLabel(ref));
   }
 
   function openSettings() {
-    if (els.settingsOverlay) {
-      els.settingsOverlay.className = 'show';
-    }
-    if (els.settingsPanel) {
-      els.settingsPanel.className = 'open';
-    }
-    if (els.settingsSearch) {
-      els.settingsSearch.value = '';
-    }
-    updateConnectionFields();
+    if (els.settingsOverlay) { els.settingsOverlay.className = 'show'; }
+    if (els.settingsPanel) { els.settingsPanel.className = 'open'; }
+    if (els.settingsSearch) { els.settingsSearch.value = ''; }
+    renderProviderList();
     updateSettingsCurrent();
     renderModelList('');
   }
 
   function closeSettings() {
-    if (els.settingsOverlay) {
-      els.settingsOverlay.className = '';
-    }
-    if (els.settingsPanel) {
-      els.settingsPanel.className = '';
-    }
-  }
-
-  function fillModels(list, preferred) {
-    if (!list || !list.length) {
-      return;
-    }
-    models = list;
-
-    var saved = '';
-    try {
-      saved = localStorage.getItem(MODEL_KEY) || '';
-    } catch (e) {
-      saved = '';
-    }
-
-    var chosen = '';
-    var i;
-    for (i = 0; i < list.length; i++) {
-      var mid = list[i].id || list[i].name;
-      if (saved && mid === saved) {
-        chosen = mid;
-        break;
-      }
-    }
-    if (!chosen && preferred) {
-      for (i = 0; i < list.length; i++) {
-        var pid = list[i].id || list[i].name;
-        if (pid === preferred) {
-          chosen = pid;
-          break;
-        }
-      }
-    }
-    if (!chosen) {
-      chosen = list[0].id || list[0].name || '';
-    }
-    state.model = chosen;
-    updateSettingsCurrent();
-    renderModelList(els.settingsSearch ? els.settingsSearch.value : '');
-    /* выбор модели вынесен в настройки */
-
-    try {
-      localStorage.setItem(MODEL_LIST_KEY, JSON.stringify(list));
-    } catch (e) {
-      /* ignore */
-    }
-  }
-
-  function addModelPlaceholder() {
-    updateSettingsCurrent();
-  }
-
-  function loadCachedModels() {
-    var raw = null;
-    try {
-      raw = localStorage.getItem(MODEL_LIST_KEY);
-    } catch (e) {
-      raw = null;
-    }
-    if (!raw) {
-      return false;
-    }
-    var preferred = '';
-    try {
-      preferred = localStorage.getItem(DEFAULT_MODEL_KEY) || '';
-    } catch (e3) {
-      preferred = '';
-    }
-    if (!preferred) {
-      preferred = FALLBACK_MODEL;
-    }
-    var explicit = '';
-    try {
-      explicit = localStorage.getItem(MODEL_KEY) || '';
-    } catch (e4) {
-      explicit = '';
-    }
-    /* Если есть сохранённый выбор или список — используем кэш,
-       иначе ждём загрузки списка моделей из API. */
-    if (!preferred && !explicit) {
-      return false;
-    }
-    try {
-      var arr = JSON.parse(raw);
-      if (arr && arr.length) {
-        fillModels(arr, preferred);
-        return true;
-      }
-    } catch (e2) {
-      return false;
-    }
-    return false;
-  }
-
-  function loadModels() {
-    if (!apiKey) {
-      updateSettingsCurrent();
-      return;
-    }
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', apiBase + '/models', true);
-    try {
-      xhr.setRequestHeader('Authorization', 'Bearer ' + apiKey);
-      xhr.setRequestHeader('Accept', 'application/json');
-    } catch (e) {
-      /* ignore */
-    }
-    xhr.onload = function () {
-      if (xhr.status < 200 || xhr.status >= 300) {
-        setApiStatus('Ошибка загрузки моделей: ' + parseApiError(xhr.responseText, xhr.status), true);
-        return;
-      }
-      var list = [];
-      try {
-        var obj = JSON.parse(xhr.responseText);
-        if (obj && obj.data && obj.data.length) {
-          list = obj.data;
-        } else if (obj && obj.length) {
-          list = obj;
-        }
-      } catch (e) {
-        list = [];
-      }
-      var preferred = '';
-      try {
-        preferred = localStorage.getItem(DEFAULT_MODEL_KEY) || '';
-      } catch (e2) {
-        preferred = '';
-      }
-      if (!preferred) {
-        preferred = FALLBACK_MODEL;
-      }
-      if (list.length) {
-        fillModels(list, preferred);
-        setApiStatus('Модели загружены: ' + list.length, false);
-      } else {
-        setApiStatus('Список моделей пуст', true);
-      }
-    };
-    xhr.onerror = function () {
-      setApiStatus('Нет связи с API. Проверьте адрес и интернет.', true);
-    };
-    try {
-      xhr.send();
-    } catch (e) {
-      /* ignore */
-    }
+    if (els.settingsOverlay) { els.settingsOverlay.className = ''; }
+    if (els.settingsPanel) { els.settingsPanel.className = ''; }
   }
 
   /* ---------------- ввод ---------------- */
@@ -3458,10 +4416,9 @@ body {
     els.settingsSearch = document.getElementById('settingsSearch');
     els.settingsCurrent = document.getElementById('settingsCurrent');
     els.modelList = document.getElementById('modelList');
-    els.apiBaseInput = document.getElementById('apiBaseInput');
-    els.apiKeyInput = document.getElementById('apiKeyInput');
-    els.apiSaveBtn = document.getElementById('apiSaveBtn');
-    els.apiStatus = document.getElementById('apiStatus');
+    els.providerList = document.getElementById('providerList');
+    els.addProviderBtn = document.getElementById('addProviderBtn');
+    els.providerStatus = document.getElementById('providerStatus');
     els.themeList = document.getElementById('themeList');
     els.accentList = document.getElementById('accentList');
     els.wallpaperInput = document.getElementById('wallpaperInput');
@@ -3471,6 +4428,11 @@ body {
     els.overlay = document.getElementById('overlay');
     els.topTitle = document.getElementById('topTitle');
     els.chatList = document.getElementById('chatList');
+    els.lightbox = document.getElementById('lightbox');
+    els.lightboxImg = document.getElementById('lightboxImg');
+    els.modelPicker = document.getElementById('modelPicker');
+    els.modelPickerClose = document.getElementById('modelPickerClose');
+    els.modelPickerList = document.getElementById('modelPickerList');
   }
 
   function bindEvents() {
@@ -3480,14 +4442,17 @@ body {
     els.newChatSide.onclick = newChat;
     els.stopBtn.onclick = stopGeneration;
     els.attachRemove.onclick = clearPendingImage;
-    els.settingsBtn.onclick = openSettings;
+    els.settingsBtn.onclick = function () {
+      closeSidebar();
+      openSettings();
+    };
     els.settingsClose.onclick = closeSettings;
     els.settingsOverlay.onclick = closeSettings;
     els.settingsSearch.oninput = function () {
       renderModelList(els.settingsSearch.value);
     };
-    if (els.apiSaveBtn) {
-      els.apiSaveBtn.onclick = saveConfig;
+    if (els.addProviderBtn) {
+      els.addProviderBtn.onclick = addProvider;
     }
     if (els.wallpaperInput) {
       els.wallpaperInput.onchange = function () {
@@ -3557,10 +4522,38 @@ body {
         }
       }
     };
+
+    if (els.messages) {
+      els.messages.onclick = function (ev) {
+        var t = ev && ev.target;
+        if (t && t.tagName === 'IMG') {
+          openLightbox(t.src);
+        }
+      };
+    }
+    if (els.lightbox) {
+      els.lightbox.onclick = closeLightbox;
+    }
+    if (els.modelPicker) {
+      els.modelPicker.onclick = function (ev) {
+        if (ev && ev.target === els.modelPicker) {
+          closeModelPicker();
+        }
+      };
+    }
+    if (els.modelPickerClose) {
+      els.modelPickerClose.onclick = closeModelPicker;
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev && (ev.key === 'Escape' || ev.keyCode === 27)) {
+        closeLightbox();
+        closeModelPicker();
+      }
+    }, false);
   }
 
   function init() {
-    loadConfig();
+    loadProviders();
     cacheEls();
     loadAppearance();
     loadState();
@@ -3572,15 +4565,12 @@ body {
     autoGrow();
     resizeApp();
     scrollToBottom(true);
-    if (!loadCachedModels()) {
-      addModelPlaceholder();
-    }
-    if (hasApiKey()) {
+    refreshModelUI();
+    if (hasUsableProvider()) {
       loadModels();
     } else {
-      updateSettingsCurrent();
       openSettings();
-      setApiStatus('Вставьте API-ключ и сохраните.', true);
+      setProviderStatus('Добавьте провайдера и API-ключ.', true);
     }
   }
 
